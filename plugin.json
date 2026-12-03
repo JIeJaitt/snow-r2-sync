@@ -1,0 +1,45 @@
+{
+  "id": "com.jiejaitt.skill-sync-r2",
+  "name": {
+    "default": "Skills Cloud Sync (R2)",
+    "zh-CN": "Skills 云同步（R2）",
+    "zh-TW": "Skills 雲端同步（R2）",
+    "en": "Skills Cloud Sync (R2)"
+  },
+  "description": {
+    "default": "Sync your global Skills (~/.snow/skills and ~/.agents/skills) to your own Cloudflare R2 bucket: two-way, push or pull, with preview, conflict detection, backups before any overwrite or delete, and bulk-delete protection.",
+    "zh-CN": "把全局 Skills（~/.snow/skills 与 ~/.agents/skills）同步到你自己的 Cloudflare R2 存储桶：支持双向同步、推送或拉取，提供预览、冲突标记、覆盖或删除前备份，以及批量删除保护。",
+    "zh-TW": "把全域 Skills（~/.snow/skills 與 ~/.agents/skills）同步到你自己的 Cloudflare R2 儲存桶：支援雙向同步、推送或拉取，提供預覽、衝突標記、覆寫或刪除前備份，以及批次刪除保護。",
+    "en": "Sync your global Skills (~/.snow/skills and ~/.agents/skills) to your own Cloudflare R2 bucket: two-way, push or pull, with preview, conflict detection, backups before any overwrite or delete, and bulk-delete protection."
+  },
+  "version": "0.1.0",
+  "author": "JIeJaitt",
+  "license": "MIT",
+  "icon": "lucide:CloudUpload",
+  "kind": "plugin",
+  "renderMode": "esm",
+  "entry": "index.js",
+  "background": { "entry": "background.mjs" },
+  "panels": [
+    {
+      "id": "skill-sync",
+      "title": {
+        "default": "Skills Cloud Sync",
+        "zh-CN": "Skills 云同步",
+        "zh-TW": "Skills 雲端同步",
+        "en": "Skills Cloud Sync"
+      },
+      "icon": "lucide:CloudUpload",
+      "widthHint": "460px"
+    }
+  ],
+  "locales": {
+    "zh-CN": "locales/zh-CN.json",
+    "en": "locales/en.json"
+  },
+  "styles": ["styles.css"],
+  "privacy": {
+    "scopes": ["network"],
+    "note": "network 用于通过 HTTPS 连接你配置的 Cloudflare R2（S3 兼容接口），上传、下载与删除 Skill 文件。同步会读取本机 ~/.snow/skills 与 ~/.agents/skills 中的 Skill 文件并以明文上传到你自己的存储桶（不加密）。R2 凭证中的 Secret Access Key 只经系统安全存储保存，不写入日志；本插件不读取 API 密钥、会话或项目数据。"
+  }
+}
