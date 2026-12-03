@@ -1,6 +1,6 @@
 # Skills 云同步（Cloudflare R2）
 
-`com.jiejaitt.skill-sync-r2` · Snow App 插件
+`com.jiejaitt.snow-r2-sync` · Snow App 插件
 
 把全局 Skills（`~/.snow/skills` 与 `~/.agents/skills`）同步到**你自己的 Cloudflare R2 存储桶**。
 结构与「飞书连接」插件一致：右侧面板负责界面，常驻后台模块（`background.mjs`）负责网络、文件与密钥。
